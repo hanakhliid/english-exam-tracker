@@ -242,10 +242,7 @@ if st.button("عرض النتيجة", use_container_width=True):
 
 # 6. معرض الصور بأزرار أسهم أنيقة (‹ و ›) على الجانبين
 st.write("---")
-st.markdown(
-    "<h4 style='text-align: center;'>معرض صور الأكاديمية</h4>",
-    unsafe_allow_html=True,
-)
+
 
 if "img_index" not in st.session_state:
   st.session_state.img_index = 0
