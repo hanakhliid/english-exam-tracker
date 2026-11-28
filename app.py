@@ -179,7 +179,7 @@ grade_level = st.selectbox(
 )
 
 # 4. إدخال رقم الجلوس / الكود
-seat_no = st.text_input("أدخل رقم الجلوس", placeholder="مثلاً: 107603511")
+seat_no = st.text_input("أدخل رقم الجلوس")
 
 # 5. زر عرض النتيجة
 if st.button("عرض النتيجة", use_container_width=True):
@@ -216,7 +216,18 @@ if st.button("عرض النتيجة", use_container_width=True):
         score_display = (
             str(score_val).strip()
             if pd.notna(score_val) and str(score_val).strip() != ""
-            else "لم تُرصد بعد"
+            else "لم تظهر بعد"
+        )
+        total_val = student["Total_Score"] if "Total_Score" in student else ""
+        total_display = (
+            str(total_val).strip()
+            if pd.notna(total_val) and str(total_val).strip() != ""
+            else ""
+        )
+        final_score_text = (
+            f"{score_display} / {total_display}"
+            if (score_display != "لم تظهر بعد" and total_display != "")
+            else score_display
         )
 
         st.markdown(
@@ -228,14 +239,14 @@ if st.button("عرض النتيجة", use_container_width=True):
                     <p style="font-size: 18px; margin: 5px 0;"><b>المركز:</b> {center_name}</p>
                     <p style="font-size: 18px; margin: 5px 0;"><b>رقم الجلوس / الكود:</b> {code_input}</p>
                     <hr style="margin: 15px 0; border: 0; border-top: 1px solid #E6B0AA;">
-                    <p style="font-size: 22px; color: #C0392B !important; font-weight: bold;">درجة الامتحان: {score_display}</p>
+                    <p style="font-size: 22px; color: #C0392B !important; font-weight: bold;">درجة الامتحان: {final_score_text}</p>
                 </div>
                 """,
             unsafe_allow_html=True,
         )
     except Exception as e:
       st.markdown(
-          f'<div class="custom-error">⚠️ تعذر قراءة بيانات الشيت حالياً:'
+          f'<div class="custom-error">⚠️ تعذر حالياً:'
           f" {e}</div>",
           unsafe_allow_html=True,
       )
